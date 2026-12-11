@@ -2,7 +2,7 @@
 
 Dogus Universitesi Meslek Yuksekokulu
 Bilgisayar Programciligi - Nesne Tabanli Programlama Donem Projesi
-Danisman: Ogr. Gor. Hasan BALCI
+Danisman: Ogr. Gorevlisi Hasan BALCI
 
 ## Proje Hakkinda
 Buradayim, Istanbul merkezli olasi bir depremde karasal baz istasyonlari devre disi kaldiginda afetzedelerin GPS konumunu, acik adresini, kat bilgisini ve saglik bilgilerini (yas, kan grubu, kronik hastalik) yetkili kurtarma merkezine ulastirmak icin gelistirilmis bir Java projesidir.
