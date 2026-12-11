@@ -1,0 +1,8 @@
+out/
+*.class
+*.docx
+*.pdf
+buradayim_baslat.bat
+DESIGN.md
+.idea/
+*.iml

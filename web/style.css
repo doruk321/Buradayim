@@ -1,0 +1,902 @@
+﻿:root {
+  --canvas: #111214;
+  --surface-1: #181A1D;
+  --surface-2: #202328;
+  --surface-3: #2A2E35;
+  --border: #2A2E35;
+  --border-strong: #3C414A;
+
+  --ink-0: #F2F1ED;
+  --ink-1: #A1A7B0;
+  --ink-2: #6E7580;
+
+  /* Uluslararasi Kurtarma Turuncusu (Signal Vermilion) — klasik AI mavi/kirmizisi degil */
+  --accent: #E85D2A;
+  --accent-hover: #D44E1E;
+  --accent-bg: #2B1B15;
+  --accent-border: #5C3121;
+
+  /* Mat Donanim Durum Tonlari (sifir neon parlama) */
+  --safe: #49A078;
+  --safe-bg: #15251E;
+  --safe-border: #284D3D;
+
+  --warn: #D49B35;
+  --warn-bg: #262013;
+  --warn-border: #4D3D1C;
+
+  --danger: #D9483B;
+  --danger-bg: #291615;
+  --danger-border: #572925;
+
+  --steel: #5B9BB8;
+  --steel-bg: #152229;
+  --steel-border: #2A4654;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; scrollbar-color: #353A42 #141619; scrollbar-width: thin; }
+::-webkit-scrollbar { width: 7px; height: 7px; }
+::-webkit-scrollbar-track { background: #141619; }
+::-webkit-scrollbar-thumb { background: #353A42; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #4A505B; }
+html { scroll-behavior: smooth; background: var(--canvas); color: var(--ink-0); }
+body {
+  background: var(--canvas);
+  color: var(--ink-0);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 14px;
+  line-height: 1.58;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+.hidden { display: none !important; }
+
+h1, h2, h3, .brand-word, .kpi-num, .mini-stat span {
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.structural-frame {
+  max-width: 1220px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 28px 24px 44px;
+  flex: 1;
+}
+.frame-inner {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ==================== UST BAR (ENSTRUMAN BASLIGI) ==================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  height: 64px;
+  background: rgba(17, 18, 20, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-spread {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  text-decoration: none;
+  color: var(--ink-0);
+}
+.brand-emblem {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #111214;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.brand-word {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--ink-0);
+}
+
+.editorial-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--surface-1);
+  padding: 4px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+}
+.nav-tab {
+  background: transparent;
+  border: none;
+  color: var(--ink-1);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 7px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: color 0.16s var(--ease), background 0.16s var(--ease);
+}
+.nav-tab:hover { color: var(--ink-0); }
+.nav-tab.active {
+  background: var(--surface-3);
+  color: var(--ink-0);
+  font-weight: 600;
+}
+
+.nav-telemetry { display: flex; align-items: center; gap: 10px; }
+.mono-clock {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.plain-session {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-0);
+}
+.plain-sublabel {
+  display: inline-block;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--safe);
+}
+.plain-sublabel.warn { color: var(--warn); }
+.plain-gps {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-1);
+}
+.plain-gps.ok { color: #7CCBA4; }
+.plain-gps.fetching { color: #8AC0D9; }
+
+/* ==================== YENI GEOMETRIK IKON ROZETLERI ==================== */
+.geo-badge {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--ink-0);
+}
+.geo-badge.sm { width: 36px; height: 36px; border-radius: 7px; }
+.geo-badge.accent { background: var(--accent-bg); border-color: var(--accent-border); color: var(--accent); }
+.geo-badge.safe { background: var(--safe-bg); border-color: var(--safe-border); color: var(--safe); }
+.geo-badge.steel { background: var(--steel-bg); border-color: var(--steel-border); color: var(--steel); }
+.geo-badge.warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn); }
+
+/* ==================== ANA PANEL KUTULARI ==================== */
+.panel-shell {
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+/* ==================== 1) GIRIS / KAYIT / MISAFIR EKRANI ==================== */
+.auth-split {
+  display: grid;
+  grid-template-columns: 1.06fr 0.94fr;
+  min-height: 610px;
+}
+.auth-left {
+  padding: 46px 44px;
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
+}
+.auth-right {
+  padding: 36px 40px;
+  background: #141619;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.display-heading {
+  font-size: clamp(30px, 3.3vw, 42px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--ink-0);
+  margin-bottom: 14px;
+}
+.display-heading .muted-span {
+  display: block;
+  color: var(--ink-1);
+  font-weight: 500;
+}
+
+.lead-copy {
+  color: var(--ink-1);
+  font-size: 14.5px;
+  line-height: 1.65;
+  max-width: 500px;
+  margin-bottom: 28px;
+}
+.lead-copy strong { color: var(--ink-0); font-weight: 600; }
+
+.spec-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.spec-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 13px 14px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.spec-item strong {
+  display: block;
+  font-size: 13.8px;
+  font-weight: 600;
+  color: var(--ink-0);
+  margin-bottom: 2px;
+}
+.spec-item span {
+  display: block;
+  font-size: 12.8px;
+  color: var(--ink-1);
+}
+
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+.kpi-card {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+.kpi-num {
+  display: block;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--ink-0);
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+.kpi-lbl {
+  display: block;
+  font-size: 11.5px;
+  color: var(--ink-2);
+  margin-top: 3px;
+}
+.safe-txt { color: var(--safe) !important; }
+
+/* Giris / Kayit Karti */
+.auth-card-shell {
+  background: var(--surface-1);
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  padding: 26px 26px;
+}
+.auth-mode-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  background: var(--canvas);
+  border: 1px solid var(--border);
+  padding: 4px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+.auth-mode-btn {
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-1);
+  background: transparent;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.16s var(--ease), color 0.16s var(--ease);
+}
+.auth-mode-btn:hover { color: var(--ink-0); }
+.auth-mode-btn.active {
+  background: var(--surface-3);
+  color: var(--ink-0);
+  font-weight: 600;
+}
+
+.guest-divider {
+  margin: 20px 0 14px;
+  position: relative;
+  text-align: center;
+}
+.guest-divider::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: 50%;
+  height: 1px;
+  background: var(--border);
+}
+.guest-divider span {
+  position: relative;
+  background: var(--surface-1);
+  padding: 0 10px;
+  font-size: 11.5px;
+  color: var(--ink-2);
+}
+
+.btn-guest-emergency {
+  width: 100%;
+  font-family: inherit;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  text-align: left;
+  padding: 13px 14px;
+  border-radius: 9px;
+  background: var(--accent-bg);
+  border: 1px solid var(--accent-border);
+  color: var(--ink-0);
+  cursor: pointer;
+  transition: background 0.18s var(--ease), border-color 0.18s var(--ease);
+}
+.btn-guest-emergency:hover {
+  background: #362018;
+  border-color: var(--accent);
+}
+.guest-icon-wrap {
+  width: 36px;
+  height: 36px;
+  border-radius: 7px;
+  background: var(--accent);
+  color: #111214;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.guest-btn-copy strong { display: block; font-size: 13.5px; font-weight: 600; color: #F9C6B2; }
+.guest-btn-copy small { display: block; font-size: 11.8px; color: var(--ink-1); }
+
+/* ==================== 2) VATANDAS EKRANI ==================== */
+.citizen-hero {
+  display: grid;
+  grid-template-columns: 0.96fr 1.04fr;
+  min-height: 600px;
+}
+.citizen-left {
+  padding: 42px 40px;
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.citizen-right {
+  padding: 36px 40px;
+  background: #141619;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.citizen-title {
+  font-size: clamp(26px, 2.8vw, 34px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: var(--ink-0);
+  margin: 14px 0 12px;
+}
+.citizen-title .muted-span {
+  display: block;
+  color: var(--ink-1);
+  font-weight: 500;
+}
+
+.profile-summary-card {
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  border-left: 3px solid var(--accent);
+  border-radius: 9px;
+  padding: 15px 16px;
+  margin-bottom: 18px;
+}
+.ps-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+.ps-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: var(--ink-2);
+}
+.ps-main { font-size: 15.5px; font-weight: 600; color: var(--ink-0); margin-bottom: 3px; }
+.ps-sub { font-size: 12.8px; color: var(--ink-1); }
+
+/* Formlar & Kontroller */
+.module-header { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.module-header.split { justify-content: space-between; flex-wrap: wrap; }
+.module-header h3 { font-size: 16px; font-weight: 600; color: var(--ink-0); }
+.cell-sub { font-size: 12.5px; color: var(--ink-2); }
+
+.telemetry-panel {
+  background: var(--surface-1);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  padding: 15px;
+  margin-bottom: 16px;
+}
+.tp-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.coord-address-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.address-span { grid-column: span 2; }
+.micro-lbl {
+  display: block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10.5px;
+  color: var(--ink-2);
+  margin-bottom: 4px;
+}
+
+.two-col-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.full-w { width: 100%; justify-content: center; }
+
+.mono-input, .text-input {
+  width: 100%;
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  color: var(--ink-0);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 13.5px;
+  outline: none;
+  transition: border-color 0.16s var(--ease), background 0.16s var(--ease);
+}
+.mono-input {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+.text-input.compact { padding: 9px 12px; font-size: 13px; }
+.mono-input:focus, .text-input:focus {
+  border-color: var(--accent);
+  background: #23272D;
+}
+
+.form-row { margin-bottom: 13px; }
+.lbl-split { display: flex; justify-content: space-between; align-items: baseline; }
+.form-lbl { display: block; font-size: 12.5px; font-weight: 500; color: var(--ink-1); margin-bottom: 5px; }
+.lbl-hint { font-size: 11.5px; color: var(--ink-2); }
+
+.seg-group { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin-bottom: 8px; }
+.seg-btn {
+  background: var(--surface-1);
+  border: 1px solid var(--border-strong);
+  color: var(--ink-1);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 7px 4px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.16s var(--ease), color 0.16s var(--ease);
+}
+.seg-btn:hover { color: var(--ink-0); background: var(--surface-2); }
+.seg-btn.active {
+  background: var(--ink-0);
+  color: var(--canvas);
+  border-color: var(--ink-0);
+  font-weight: 600;
+}
+
+/* Butonlar */
+.btn-primary {
+  font-family: inherit;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--ink-0);
+  color: var(--canvas);
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 11px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.16s var(--ease);
+}
+.btn-primary:hover { background: #FFFFFF; }
+
+.btn-outline {
+  font-family: inherit;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  background: var(--surface-2);
+  color: var(--ink-0);
+  border: 1px solid var(--border-strong);
+  padding: 10px 15px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.16s var(--ease), border-color 0.16s var(--ease);
+}
+.btn-outline:hover { background: var(--surface-3); border-color: var(--ink-2); }
+
+.btn-micro {
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-0);
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  padding: 6px 11px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.16s var(--ease);
+}
+.btn-micro:hover { background: var(--surface-3); }
+.btn-micro.muted { color: var(--ink-1); }
+
+.btn-submit-signal {
+  width: 100%;
+  font-family: inherit;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  background: var(--accent);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 8px;
+  padding: 13px 18px;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: background 0.16s var(--ease);
+}
+.btn-submit-signal:hover:not(:disabled) { background: var(--accent-hover); }
+.btn-submit-signal:disabled { opacity: 0.38; cursor: not-allowed; }
+
+.btn-sim-trigger {
+  font-family: inherit;
+  background: var(--accent);
+  color: #FFFFFF;
+  border: none;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 9px 15px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background 0.16s var(--ease);
+}
+.btn-sim-trigger:hover { background: var(--accent-hover); }
+.btn-sim-trigger.running {
+  background: var(--surface-3);
+  color: var(--ink-0);
+  border: 1px solid var(--border-strong);
+}
+
+/* Uyarilar & Pozitif Kart */
+.inline-alert {
+  padding: 11px 13px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  margin-bottom: 13px;
+  border: 1px solid var(--border);
+}
+.inline-alert.err { background: var(--danger-bg); border-color: var(--danger-border); color: #F5A39B; }
+.inline-alert.warn-box { background: var(--warn-bg); border-color: var(--warn-border); color: #E8BC69; }
+
+.positive-reassurance {
+  margin-top: 16px;
+  padding: 18px;
+  border-radius: 10px;
+  border: 1px solid var(--safe-border);
+  border-left: 3px solid var(--safe);
+  background: var(--safe-bg);
+}
+.positive-reassurance.searching {
+  border-color: var(--warn-border);
+  border-left-color: var(--warn);
+  background: var(--warn-bg);
+}
+.pr-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 8px; }
+.pr-body { font-size: 14.5px; font-weight: 600; color: var(--ink-0); line-height: 1.58; }
+.pr-sub { margin-top: 6px; font-size: 12.5px; color: var(--ink-1); }
+
+/* Rozetler */
+.tag-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 3px 8px;
+  border-radius: 5px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
+  color: var(--ink-1);
+}
+.tag-chip.green { color: #7CCBA4; background: var(--safe-bg); border-color: var(--safe-border); }
+.tag-chip.amber { color: #E8BC69; background: var(--warn-bg); border-color: var(--warn-border); }
+.tag-chip.red-soft { color: #F9B8A0; background: var(--accent-bg); border-color: var(--accent-border); font-weight: 600; }
+.tag-chip.neutral { color: var(--ink-1); background: var(--surface-2); }
+
+.mono-muted { font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; color: var(--ink-2); }
+
+/* ==================== 3) ISTANBUL DEPREMLER ==================== */
+.section-band {
+  padding: 24px 32px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.band-left h2 {
+  font-size: clamp(19px, 2.1vw, 24px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink-0);
+  margin-top: 6px;
+}
+
+.quake-top-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.quake-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-bottom: 1px solid var(--border);
+  background: #141619;
+}
+.q-kpi-box {
+  padding: 20px 24px;
+  border-right: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.q-kpi-box:last-child { border-right: none; }
+
+.quake-main-layout { display: grid; grid-template-columns: 5.4fr 6.6fr; }
+.quake-map-cell { border-right: 1px solid var(--border); }
+.bento-cell { padding: 26px 30px; }
+
+.marmara-canvas-box {
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #111519;
+}
+#marmara-quake-canvas { width: 100%; height: 375px; display: block; cursor: crosshair; }
+.fault-line-sample { display: inline-block; width: 16px; height: 2px; border-top: 2px dashed var(--accent); }
+
+.quake-feed-list {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  max-height: 430px;
+  overflow-y: auto;
+  background: #141619;
+}
+.quake-item {
+  display: grid;
+  grid-template-columns: 60px 1fr auto;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.14s var(--ease);
+}
+.quake-item:last-child { border-bottom: none; }
+.quake-item:hover { background: var(--surface-2); }
+.quake-item.selected-quake { background: var(--accent-bg); border-left: 3px solid var(--accent); }
+
+.mag-badge {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  padding: 7px 0;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  font-variant-numeric: tabular-nums;
+}
+.mag-badge.low { color: #7CCBA4; background: var(--safe-bg); border-color: var(--safe-border); }
+.mag-badge.mid { color: #E8BC69; background: var(--warn-bg); border-color: var(--warn-border); }
+.mag-badge.high { color: #F9B8A0; background: var(--accent-bg); border-color: var(--accent-border); }
+
+.qi-title { font-size: 13.8px; font-weight: 600; color: var(--ink-0); margin-bottom: 3px; }
+.qi-meta {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: var(--ink-2);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* ==================== 4) YETKILI KOMUTA MERKEZI ==================== */
+.admin-kpis { display: flex; gap: 22px; flex-wrap: wrap; align-items: center; }
+.mini-stat { display: flex; flex-direction: column; align-items: flex-end; }
+.mini-stat span { font-size: 22px; font-weight: 700; line-height: 1.1; color: var(--ink-0); font-variant-numeric: tabular-nums; }
+.mini-stat small { font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--ink-2); letter-spacing: 0.04em; margin-top: 2px; }
+
+.city-mesh-wrap { padding: 22px 32px; background: #141619; border-bottom: 1px solid var(--border); }
+#city-mesh-canvas {
+  width: 100%;
+  height: 400px;
+  display: block;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: #111519;
+}
+
+.radar-legend { display: flex; flex-wrap: wrap; gap: 18px; font-size: 12px; color: var(--ink-1); }
+.leg-item { display: inline-flex; align-items: center; gap: 7px; }
+.dot { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
+.dot.steel { background: var(--steel); }
+.dot.green { background: var(--safe); }
+.dot.amber { background: var(--warn); }
+.dot.accent { background: var(--accent); }
+
+.bento-split-7-5 { display: grid; grid-template-columns: 7fr 5fr; }
+.bento-split-7-5 > .bento-cell:first-child { border-right: 1px solid var(--border); }
+
+.filter-seg { display: inline-flex; background: var(--canvas); border: 1px solid var(--border); border-radius: 7px; padding: 3px; }
+.f-seg { background: transparent; border: none; color: var(--ink-1); font-family: inherit; font-size: 12px; font-weight: 500; padding: 5px 12px; border-radius: 5px; cursor: pointer; }
+.f-seg.active { background: var(--surface-3); color: var(--ink-0); font-weight: 600; }
+
+.queue-list { display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; max-height: 520px; overflow-y: auto; }
+.q-row {
+  padding: 16px 18px;
+  background: #141619;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+.q-row:last-child { border-bottom: none; }
+.q-row.seen { border-left: 3px solid var(--safe); }
+.q-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 5px; }
+.q-code { font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; color: var(--accent); }
+.q-name { font-size: 14.5px; font-weight: 600; color: var(--ink-0); }
+.q-address { font-size: 13.5px; color: var(--ink-0); margin-bottom: 4px; }
+.q-telemetry { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--ink-2); display: flex; flex-wrap: wrap; gap: 12px; }
+.q-note { font-size: 12.5px; color: var(--ink-1); margin-top: 6px; }
+.q-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; flex-shrink: 0; }
+
+.btn-row-action {
+  font-family: inherit;
+  background: var(--surface-2);
+  color: var(--ink-0);
+  border: 1px solid var(--border-strong);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 6px 11px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s var(--ease), color 0.15s var(--ease);
+}
+.btn-row-action:hover { background: var(--ink-0); color: var(--canvas); border-color: var(--ink-0); }
+
+.compact-fleet-list { display: flex; flex-direction: column; gap: 7px; max-height: 245px; overflow-y: auto; padding-right: 4px; }
+.fleet-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  background: #141619;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 12.5px;
+}
+.fleet-row-meta { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--ink-2); }
+
+.event-log {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #141619;
+  max-height: 225px;
+  overflow-y: auto;
+  margin-top: 6px;
+}
+.log-row {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  line-height: 1.5;
+  padding: 8px 11px;
+  border-bottom: 1px solid var(--border);
+  color: var(--ink-1);
+}
+.log-row:last-child { border-bottom: none; }
+.log-row.good { color: #7CCBA4; background: var(--safe-bg); }
+
+/* Sade Tek Satir Alt Bilgi */
+.simple-footer {
+  border-top: 1px solid var(--border);
+  background: #141619;
+  padding: 16px 24px;
+  font-size: 12px;
+  color: var(--ink-2);
+}
+.simple-footer-inner {
+  max-width: 1220px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.simple-footer strong { color: var(--ink-1); font-weight: 600; }
+
+.toast-stack { position: fixed; bottom: 20px; right: 20px; z-index: 999; display: flex; flex-direction: column; gap: 8px; max-width: 360px; }
+.toast-item {
+  background: var(--surface-2);
+  color: var(--ink-0);
+  border: 1px solid var(--border-strong);
+  border-left: 3px solid var(--safe);
+  padding: 12px 15px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+.toast-item.err { border-left-color: var(--danger); }
+
+@media (max-width: 980px) {
+  .mono-clock { display: none; }
+  .auth-split, .citizen-hero, .bento-split-7-5, .quake-main-layout { grid-template-columns: 1fr; }
+  .auth-left, .citizen-left, .bento-split-7-5 > .bento-cell:first-child, .quake-map-cell { border-right: none; border-bottom: 1px solid var(--border); }
+  .quake-kpi-row, .two-col-inputs { grid-template-columns: 1fr; }
+  .q-kpi-box { border-right: none; border-bottom: 1px solid var(--border); }
+}

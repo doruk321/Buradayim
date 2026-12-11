@@ -1,0 +1,583 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buradayım — İstanbul Acil Konum &amp; Drone Mesh Sistemi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+  <!-- Üst Menü -->
+  <header class="site-header">
+    <div class="frame-inner nav-spread">
+      <a href="#" class="brand-mark" onclick="anaEkranaDon(); return false;">
+        <span class="brand-emblem" aria-hidden="true">
+          <!-- Özel Dolgulu Sinyal Kulesi / Konum İşareti -->
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2ZM12 8.5A3.5 3.5 0 1 0 12 15.5A3.5 3.5 0 1 0 12 8.5Z"/>
+          </svg>
+        </span>
+        <span class="brand-word">BURADAYIM</span>
+      </a>
+
+      <nav id="app-nav" class="editorial-nav hidden" aria-label="Çalışma Alanı">
+        <button id="tab-vatandas" class="nav-tab hidden" onclick="gorunumSec('vatandas')">Acil Konum Bildir</button>
+        <button id="tab-yetkili" class="nav-tab hidden" onclick="gorunumSec('yetkili')">Komuta &amp; Mesh Radarı</button>
+        <button id="tab-depremler" class="nav-tab" onclick="gorunumSec('depremler')">İstanbul Depremler</button>
+      </nav>
+
+      <div class="nav-telemetry">
+        <span id="nav-clock" class="mono-clock">--:--:--</span>
+        <span id="session-pill" class="plain-session hidden">
+          <span id="session-pill-text">Oturum Açık</span>
+        </span>
+        <button id="btn-logout" type="button" class="btn-micro muted hidden" onclick="oturumuKapat()">Çıkış Yap</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="structural-frame">
+
+    <!-- 1) Giriş / Kayıt / Misafir Ekranı -->
+    <section id="auth-screen" class="panel-shell">
+      <div class="auth-split">
+        <div class="auth-left">
+          <div>
+            <h1 class="display-heading">
+              Şebeke kesildiğinde bile
+              <span class="muted-span">konumunuz merkeze ulaşsın.</span>
+            </h1>
+
+            <p class="lead-copy">
+              Deprem öncesinde kan grubunuzu, yaşınızı ve kronik sağlık bilgilerinizi kaydederek acil anlarda tek dokunuşla bildirim gönderebilirsiniz. Kayıt olamayan depremzedeler ise <strong>Misafir Girişi</strong> ile saniyeler içinde konum paylaşabilir.
+            </p>
+
+            <div class="spec-list">
+              <div class="spec-item">
+                <div class="geo-badge sm accent" aria-hidden="true">
+                  <!-- Özel Dolgulu Hedef / GPS Nişangâh İkonu -->
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M11 2h2v3.1A7.01 7.01 0 0 1 18.9 11H22v2h-3.1A7.01 7.01 0 0 1 13 18.9V22h-2v-3.1A7.01 7.01 0 0 1 5.1 13H2v-2h3.1A7.01 7.01 0 0 1 11 5.1V2zm1 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4z"/>
+                  </svg>
+                </div>
+                <div>
+                  <strong>Otomatik GPS ve Açık Adres Çözümleme</strong>
+                  <span>Enlem, boylam, sokak adresi ve bulunduğunuz kat bilgisi doğrudan iletilir.</span>
+                </div>
+              </div>
+
+              <div class="spec-item">
+                <div class="geo-badge sm safe" aria-hidden="true">
+                  <!-- Özel Dolgulu Sağlık Kalkanı İkonu -->
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2L4 5v6.2c0 5.1 3.4 9.8 8 10.8 4.6-1 8-5.7 8-10.8V5l-8-3zm-1 5h2v3h3v2h-3v3h-2v-3H8v-2h3V7z"/>
+                  </svg>
+                </div>
+                <div>
+                  <strong>Hayati Sağlık ve Kan Grubu Profili</strong>
+                  <span>Kurtarma ekipleri enkaz noktasına ulaşmadan önce kan grubu ve ilaç ihtiyacınızı görür.</span>
+                </div>
+              </div>
+
+              <div class="spec-item">
+                <div class="geo-badge sm steel" aria-hidden="true">
+                  <!-- Özel Dolgulu Quadcopter Drone İkonu -->
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M5 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm14 0a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM5 17a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm14 0a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM7.2 6.8L10.4 10h3.2l3.2-3.2 1.4 1.4-3.2 3.2v1.2l3.2 3.2-1.4 1.4-3.2-3.2h-3.2l-3.2 3.2-1.4-1.4 3.2-3.2v-1.2L5.8 8.2l1.4-1.4z"/>
+                  </svg>
+                </div>
+                <div>
+                  <strong>18 Otonom Baz-Drone ile İstanbul Mesh Ağı</strong>
+                  <span>Yer istasyonları devre dışı kalsa dahi gökyüzündeki hareketli dronelar sinyalinizi yakalar.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="kpi-strip">
+            <div class="kpi-card">
+              <span id="auth-kpi-drone" class="kpi-num">0</span>
+              <span class="kpi-lbl">Aktif Baz-Drone</span>
+            </div>
+            <div class="kpi-card">
+              <span id="auth-kpi-mesh" class="kpi-num">0</span>
+              <span class="kpi-lbl">Mesh Bağlantısı</span>
+            </div>
+            <div class="kpi-card">
+              <span id="auth-kpi-quake" class="kpi-num safe-txt">Canlı</span>
+              <span class="kpi-lbl">Kandilli / AFAD Akışı</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="auth-right">
+          <div class="auth-card-shell">
+            <div class="auth-mode-tabs">
+              <button id="auth-tab-login" type="button" class="auth-mode-btn active" onclick="authSekmeSec('giris')">Giriş Yap</button>
+              <button id="auth-tab-register" type="button" class="auth-mode-btn" onclick="authSekmeSec('kayit')">Kayıt Ol</button>
+            </div>
+
+            <form id="form-login" onsubmit="sistemeGirisYap(event)">
+              <div class="module-header">
+                <div>
+                  <h3>Sisteme Giriş</h3>
+                  <p class="cell-sub">Kayıtlı vatandaş hesabınız veya yetkili kimliğiniz ile oturum açın</p>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <label class="form-lbl" for="login-id">Kullanıcı Adı</label>
+                <input id="login-id" class="text-input" type="text" placeholder="Kullanıcı adınızı girin" autocomplete="username" required />
+              </div>
+
+              <div class="form-row">
+                <label class="form-lbl" for="login-pw">Şifre</label>
+                <input id="login-pw" class="text-input" type="password" placeholder="Şifrenizi girin" autocomplete="current-password" required />
+              </div>
+
+              <div id="login-err" class="inline-alert err hidden"></div>
+
+              <button type="submit" class="btn-primary full-w">Oturum Aç</button>
+            </form>
+
+            <form id="form-register" class="hidden" onsubmit="vatandasKayitOl(event)">
+              <div class="module-header">
+                <div>
+                  <h3>Acil Durum Vatandaş Kaydı</h3>
+                  <p class="cell-sub">Deprem anında kurtarma ekiplerine iletilecek hayati bilgileriniz</p>
+                </div>
+              </div>
+
+              <div class="two-col-inputs">
+                <div class="form-row">
+                  <label class="form-lbl" for="reg-id">Kullanıcı Adı</label>
+                  <input id="reg-id" class="text-input compact" type="text" placeholder="Örn: doruk34" required />
+                </div>
+                <div class="form-row">
+                  <label class="form-lbl" for="reg-pw">Şifre</label>
+                  <input id="reg-pw" class="text-input compact" type="password" placeholder="En az 4 karakter" required />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <label class="form-lbl" for="reg-name">Ad Soyad</label>
+                <input id="reg-name" class="text-input compact" type="text" placeholder="Örn: Doruk Ulaş Yıldız" required />
+              </div>
+
+              <div class="two-col-inputs">
+                <div class="form-row">
+                  <label class="form-lbl" for="reg-age">Yaş</label>
+                  <input id="reg-age" class="mono-input" type="number" min="1" max="120" placeholder="Örn: 20" required />
+                </div>
+                <div class="form-row">
+                  <label class="form-lbl" for="reg-blood">Kan Grubu</label>
+                  <select id="reg-blood" class="text-input compact" required>
+                    <option value="A Rh+">A Rh+</option>
+                    <option value="A Rh-">A Rh-</option>
+                    <option value="B Rh+">B Rh+</option>
+                    <option value="B Rh-">B Rh-</option>
+                    <option value="AB Rh+">AB Rh+</option>
+                    <option value="AB Rh-">AB Rh-</option>
+                    <option value="0 Rh+">0 Rh+</option>
+                    <option value="0 Rh-">0 Rh-</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="lbl-split">
+                  <label class="form-lbl" for="reg-health">Kronik Rahatsızlık / Düzenli İlaç</label>
+                  <span class="lbl-hint">İsteğe bağlı</span>
+                </div>
+                <input id="reg-health" class="text-input compact" type="text" placeholder="Örn: Astım, diyabet, insülin kullanımı veya yok" />
+              </div>
+
+              <div id="reg-err" class="inline-alert err hidden"></div>
+
+              <button type="submit" class="btn-primary full-w">Kaydı Tamamla ve Devam Et</button>
+            </form>
+
+            <div class="guest-divider">
+              <span>Deprem anında hesabınız yoksa</span>
+            </div>
+
+            <button type="button" class="btn-guest-emergency" onclick="misafirOlarakGir()">
+              <span class="guest-icon-wrap" aria-hidden="true">
+                <!-- Özel Dolgulu Acil Çıkış / Hızlı Sinyal İkonu -->
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/>
+                </svg>
+              </span>
+              <span class="guest-btn-copy">
+                <strong>Misafir Olarak Acil Giriş Yap</strong>
+                <small>Kayıt olmadan doğrudan GPS konum ve adres bildirim ekranını açar</small>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2) Vatandaş Acil Konum Bildirimi Ekranı -->
+    <section id="view-vatandas" class="panel-shell hidden">
+      <div class="citizen-hero">
+        <div class="citizen-left">
+          <div>
+            <span id="citizen-mode-badge" class="plain-sublabel">Kayıtlı Hesap</span>
+
+            <h2 class="citizen-title" style="margin-top:6px">
+              Acil Durum Konum ve
+              <span class="muted-span">Sağlık Bildirimi</span>
+            </h2>
+
+            <p class="lead-copy" style="margin-bottom:22px">
+              Cihazınızın GPS koordinatı ve açık sokak adresiniz otomatik olarak okunur. Gönderdiğiniz yardım çağrısı İstanbul üzerinde devriye gezen otonom <strong>Baz-Drone Mesh</strong> ağı üzerinden yalnızca yetkili kurtarma merkezine iletilir.
+            </p>
+
+            <div id="saved-profile-banner" class="profile-summary-card hidden">
+              <div class="ps-top">
+                <span class="ps-label">KAYITLI SAĞLIK PROFİLİ</span>
+                <span id="ps-blood" class="tag-chip red-soft">A Rh+</span>
+              </div>
+              <div id="ps-name-age" class="ps-main">Ayşe Demir · 28 Yaş</div>
+              <div id="ps-health" class="ps-sub">Sağlık Notu: Belirtilmedi</div>
+            </div>
+
+            <div style="margin-bottom:24px">
+              <button type="button" class="btn-outline" onclick="gorunumSec('depremler')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="color:var(--accent)">
+                  <path d="M2 13h4.2l2.3-7.4a1 1 0 0 1 1.9 0l3.2 10.6 1.9-5.5a1 1 0 0 1 .95-.7H22v2h-4.8l-2.7 7.8a1 1 0 0 1-1.9-.05L9.4 9.2l-1.5 4.8a1 1 0 0 1-.95.7H2V13z"/>
+                </svg>
+                <span>Canlı İstanbul &amp; Marmara Depremlerini Gör</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="kpi-strip">
+            <div class="kpi-card">
+              <span id="c-kpi-drone" class="kpi-num">0</span>
+              <span class="kpi-lbl">Aktif Baz-Drone</span>
+            </div>
+            <div class="kpi-card">
+              <span id="c-kpi-mesh" class="kpi-num">0</span>
+              <span class="kpi-lbl">Aktif Mesh Hattı</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-num safe-txt">Mw 5.0+</span>
+              <span class="kpi-lbl">Otomatik Kalkış</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="citizen-right">
+          <div class="module-header split">
+            <div>
+              <h3>Acil Konum Bildirim Formu</h3>
+              <p class="cell-sub">Bilgileriniz yalnızca kurtarma yetkilisine iletilir</p>
+            </div>
+          </div>
+
+          <div class="telemetry-panel">
+            <div class="tp-header">
+              <span id="gps-durum-rozet" class="plain-gps ok">
+                <span id="gps-durum-metin">Canlı GPS Aktif</span>
+              </span>
+              <button type="button" class="btn-micro" onclick="gpsKonumuCek(true)">GPS Yenile</button>
+            </div>
+
+            <div class="coord-address-grid">
+              <div>
+                <label class="micro-lbl" for="inp-enlem">ENLEM (LAT)</label>
+                <input id="inp-enlem" class="mono-input" type="text" readonly />
+              </div>
+              <div>
+                <label class="micro-lbl" for="inp-boylam">BOYLAM (LON)</label>
+                <input id="inp-boylam" class="mono-input" type="text" readonly />
+              </div>
+              <div class="address-span">
+                <label class="micro-lbl" for="inp-adres">AÇIK ADRES (MAHALLE / SOKAK / İLÇE)</label>
+                <input id="inp-adres" class="text-input compact" type="text" placeholder="Açık adres çözümleniyor..." />
+              </div>
+            </div>
+          </div>
+
+          <form id="sos-form" onsubmit="cagriGonder(event)">
+            <div class="form-row">
+              <label class="form-lbl" for="inp-ad">Ad Soyad</label>
+              <input id="inp-ad" class="text-input compact" type="text" placeholder="Örn: Mehmet Kaya" required />
+            </div>
+
+            <div class="two-col-inputs">
+              <div class="form-row">
+                <label class="form-lbl" for="inp-yas">Yaş</label>
+                <input id="inp-yas" class="mono-input" type="number" min="0" max="120" placeholder="Örn: 34" />
+              </div>
+              <div class="form-row">
+                <label class="form-lbl" for="inp-kan">Kan Grubu</label>
+                <select id="inp-kan" class="text-input compact">
+                  <option value="Bilinmiyor">Bilinmiyor</option>
+                  <option value="A Rh+">A Rh+</option>
+                  <option value="A Rh-">A Rh-</option>
+                  <option value="B Rh+">B Rh+</option>
+                  <option value="B Rh-">B Rh-</option>
+                  <option value="AB Rh+">AB Rh+</option>
+                  <option value="AB Rh-">AB Rh-</option>
+                  <option value="0 Rh+">0 Rh+</option>
+                  <option value="0 Rh-">0 Rh-</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="lbl-split">
+                <label class="form-lbl" for="inp-kat">Bulunduğunuz Kat</label>
+                <span class="lbl-hint">Zemin: 0, Bodrum: -1</span>
+              </div>
+              <div class="seg-group">
+                <button type="button" class="seg-btn" onclick="katSec(-1, this)">-1 Bodrum</button>
+                <button type="button" class="seg-btn" onclick="katSec(0, this)">0 Zemin</button>
+                <button type="button" class="seg-btn" onclick="katSec(1, this)">1. Kat</button>
+                <button type="button" class="seg-btn active" onclick="katSec(2, this)">2. Kat</button>
+                <button type="button" class="seg-btn" onclick="katSec(3, this)">3. Kat</button>
+              </div>
+              <input id="inp-kat" class="mono-input" type="text" value="2" required />
+            </div>
+
+            <div class="form-row">
+              <div class="lbl-split">
+                <label class="form-lbl" for="inp-saglik">Sağlık Durumu / Kronik Rahatsızlık</label>
+                <span class="lbl-hint">İsteğe bağlı</span>
+              </div>
+              <input id="inp-saglik" class="text-input compact" type="text" placeholder="Örn: Astım hastası, bacakta sıkışma var..." />
+            </div>
+
+            <div class="form-row">
+              <div class="lbl-split">
+                <label class="form-lbl" for="inp-not">Ek Konum Tarifi</label>
+                <span class="lbl-hint">İsteğe bağlı</span>
+              </div>
+              <input id="inp-not" class="text-input compact" type="text" placeholder="Örn: Arka cephe yatak odası, 2 kişiyiz" />
+            </div>
+
+            <div id="sos-alarm-banner" class="inline-alert warn-box">
+              <strong>Aktif Deprem Alarmı Yok:</strong> Acil durum bildirimi yalnızca İstanbul'da Mw 5.0+ deprem tespit edildiğinde veya yetkili alarm verdiğinde açılır.
+            </div>
+
+            <div id="form-error" class="inline-alert err hidden"></div>
+
+            <button id="btn-sos-submit" type="submit" class="btn-submit-signal" disabled>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/>
+              </svg>
+              <span>ACİL DURUM BİLDİRİMİ GÖNDER</span>
+            </button>
+          </form>
+
+          <div id="citizen-positive-card" class="positive-reassurance hidden">
+            <div class="pr-header">
+              <span id="pr-badge" class="tag-chip green">
+                <span id="pr-status-title">GPS Sinyali Görüldü</span>
+              </span>
+              <span id="pr-code" class="mono-muted">KAYIT: BRD-101</span>
+            </div>
+            <p id="pr-message" class="pr-body"></p>
+            <div id="pr-drone-note" class="pr-sub"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3) Canlı İstanbul & Marmara Depremler Ekranı -->
+    <section id="view-depremler" class="panel-shell hidden">
+      <div class="section-band">
+        <div class="band-left">
+          <h2>İstanbul &amp; Marmara Güncel Deprem Akışı</h2>
+          <p id="quake-source-pill" class="cell-sub" style="margin-top:3px">Veri çekiliyor...</p>
+        </div>
+
+        <div class="quake-top-actions">
+          <div class="filter-seg">
+            <button class="f-seg active" onclick="depremBolgeFiltre('MARMARA', this)">İstanbul &amp; Marmara</button>
+            <button class="f-seg" onclick="depremBolgeFiltre('TUMU', this)">Tüm Türkiye</button>
+            <button class="f-seg" onclick="depremBolgeFiltre('BUYUK', this)">Mw 3.0+</button>
+          </div>
+          <button type="button" class="btn-micro" onclick="istanbulDepremleriCek(true)">Canlı Veriyi Yenile</button>
+        </div>
+      </div>
+
+      <div class="quake-kpi-row">
+        <div class="q-kpi-box">
+          <div class="geo-badge sm steel" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M3 13h3.8l2.4-7.5a1 1 0 0 1 1.9 0l3.1 10.7 1.8-5.2a1 1 0 0 1 .95-.68H21v2h-3.3l-2.6 7.4a1 1 0 0 1-1.9-.05L10.1 9.1l-1.6 5.2a1 1 0 0 1-.95.7H3v-2z"/>
+            </svg>
+          </div>
+          <div>
+            <span id="q-stat-count" class="kpi-num">--</span>
+            <span class="kpi-lbl">Listelenen Sarsıntı</span>
+          </div>
+        </div>
+        <div class="q-kpi-box">
+          <div class="geo-badge sm accent" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm0 3a6 6 0 1 1 0 12 6 6 0 0 1 0-12zm0 3.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"/>
+            </svg>
+          </div>
+          <div>
+            <span id="q-stat-max" class="kpi-num">--</span>
+            <span id="q-stat-max-place" class="kpi-lbl">En Büyük Deprem</span>
+          </div>
+        </div>
+        <div class="q-kpi-box">
+          <div class="geo-badge sm warn" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M4 5h16v2H4V5zm7 4h2v7.6l2.8-2.8 1.4 1.4L12 20.4l-5.2-5.2 1.4-1.4 2.8 2.8V9z"/>
+            </svg>
+          </div>
+          <div>
+            <span id="q-stat-depth" class="kpi-num">--</span>
+            <span class="kpi-lbl">Ortalama Derinlik</span>
+          </div>
+        </div>
+        <div class="q-kpi-box">
+          <div class="geo-badge sm safe" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2L4 5v6.2c0 5.1 3.4 9.8 8 10.8 4.6-1 8-5.7 8-10.8V5l-8-3zm-1.2 13.4l-3.2-3.2 1.4-1.4 1.8 1.8 4.2-4.2 1.4 1.4-5.6 5.6z"/>
+            </svg>
+          </div>
+          <div>
+            <span class="kpi-num safe-txt">Mw 5.0+</span>
+            <span class="kpi-lbl">Otomatik Filo Eşiği</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="quake-main-layout">
+        <div class="bento-cell quake-map-cell">
+          <div class="module-header split">
+            <div>
+              <h3>Marmara Denizi &amp; Kuzey Anadolu Fayı Sismik Haritası</h3>
+              <p class="cell-sub">Gerçek zamanlı deprem merkez üsleri büyüklüklerine göre işaretlenir</p>
+            </div>
+            <span id="quake-last-sync" class="mono-muted">Son güncelleme: --:--</span>
+          </div>
+
+          <div class="marmara-canvas-box">
+            <canvas id="marmara-quake-canvas" width="600" height="390"></canvas>
+          </div>
+
+          <div class="radar-legend" style="margin-top:12px">
+            <span class="leg-item"><i class="dot green"></i> Mw &lt; 3.0 (Hafif)</span>
+            <span class="leg-item"><i class="dot amber"></i> Mw 3.0 – 4.9 (Hissedilir)</span>
+            <span class="leg-item"><i class="dot accent"></i> Mw 5.0+ (Acil Kriter)</span>
+            <span class="leg-item"><span class="fault-line-sample"></span> Kuzey Anadolu Fayı</span>
+          </div>
+        </div>
+
+        <div class="bento-cell">
+          <div class="module-header split">
+            <div>
+              <h3>Son Kaydedilen Sarsıntılar</h3>
+              <p class="cell-sub">Bir depreme tıklayarak Marmara haritası üzerindeki merkez üssünü odaklayabilirsiniz</p>
+            </div>
+          </div>
+
+          <div id="istanbul-deprem-listesi" class="quake-feed-list">
+            <div style="padding:36px;text-align:center;color:var(--ink-2)">Canlı deprem verileri internetten çekiliyor...</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4) Yetkili Komuta Merkezi -->
+    <section id="view-yetkili" class="panel-shell hidden">
+      <div class="section-band">
+        <div class="band-left">
+          <h2>İstanbul Hareketli Baz-Drone Mesh Ağı &amp; Düşen İhbarlar</h2>
+          <p class="cell-sub" style="margin-top:3px">Yetkili Komuta Merkezi</p>
+        </div>
+
+        <div class="admin-kpis">
+          <div class="mini-stat">
+            <span id="a-kpi-drone">0</span>
+            <small>AKTİF DRONE</small>
+          </div>
+          <div class="mini-stat">
+            <span id="a-kpi-mesh">0</span>
+            <small>MESH BAĞI</small>
+          </div>
+          <div class="mini-stat">
+            <span id="a-kpi-gorulen" class="safe-txt">0</span>
+            <small>YAKALANAN</small>
+          </div>
+          <div class="mini-stat">
+            <span id="a-kpi-ekip">0</span>
+            <small>EKİP YOLDA</small>
+          </div>
+          <button id="btn-admin-sim" type="button" class="btn-sim-trigger" onclick="yetkiliSimulasyonDegistir()">
+            Mw 5.0+ Deprem Simüle Et (Filoyu Kaldır)
+          </button>
+        </div>
+      </div>
+
+      <div class="city-mesh-wrap">
+        <div class="radar-legend" style="margin-bottom:12px">
+          <span class="leg-item"><i class="dot steel"></i> Hareketli Baz-Drone &amp; Kapsama Halkası</span>
+          <span class="leg-item"><i class="dot green"></i> Yakalanıp Merkeze Düşen Sinyal</span>
+          <span class="leg-item mono-muted" style="margin-left:auto">İSTANBUL KOORDİNAT DÜZLEMİ</span>
+        </div>
+        <canvas id="city-mesh-canvas" width="1140" height="400"></canvas>
+      </div>
+
+      <div class="bento-split-7-5">
+        <div class="bento-cell">
+          <div class="module-header split">
+            <div>
+              <h3>Düşen Acil Durum Bildirimleri</h3>
+              <p class="cell-sub">Kan grubu, yaş, kronik rahatsızlık, açık adres ve kat bilgileriyle canlı ihbar akışı</p>
+            </div>
+            <div class="filter-seg">
+              <button class="f-seg active" onclick="filtreSec('TUMU', this)">Tümü</button>
+              <button class="f-seg" onclick="filtreSec('BEKLEYEN', this)">Görüldü</button>
+              <button class="f-seg" onclick="filtreSec('YONLENEN', this)">Ekip Yolda</button>
+            </div>
+          </div>
+
+          <div id="cagri-listesi" class="queue-list"></div>
+        </div>
+
+        <div class="bento-cell">
+          <div class="module-header split">
+            <div>
+              <h3>Mesh Drone Filosu (18 Birim)</h3>
+              <p class="cell-sub">Pil %20 altına düştüğünde nöbetçi yedek drone otomatik havalanır</p>
+            </div>
+          </div>
+
+          <div id="drone-grid" class="compact-fleet-list"></div>
+
+          <div class="module-header" style="margin-top:20px">
+            <h3>Canlı Sistem Olay Kaydı</h3>
+          </div>
+          <div id="log-stream" class="event-log"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="simple-footer">
+    <div class="simple-footer-inner">
+      <span><strong>Buradayım</strong> · Doğuş Üniversitesi MYO · Bilgisayar Programcılığı · Nesne Tabanlı Programlama</span>
+      <span>Bahadır Karasu · Doruk Ulaş Yıldız · Adnan Alperen Üstün</span>
+    </div>
+  </footer>
+
+  <div id="toast-stack" class="toast-stack"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
